@@ -10,6 +10,7 @@ Owns all Go application code (`app/`, `pkg/`, `main.go`), Go module files (`go.m
 
 ## Local Contracts
 
+- Runtime images (both `Dockerfile` and `Dockerfile.arm64`) ship `jq` alongside `ca-certificates` (`apk --no-cache add ca-certificates jq`); hooks like `vault-put.sh` depend on it.
 - Planned next feature: Move the Docker image packaging (specifically the ARM64 version) to a dedicated repository, treated and built separately from this Helm chart repo.
 
 ## Work Guidance

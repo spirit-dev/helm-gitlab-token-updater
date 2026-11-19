@@ -4,7 +4,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -ldflags="-s -w" -o /out/gitlab-token-updater .
 
 FROM alpine:3.24@sha256:294b683cb724975bec92580e1e685676bd4b50bda910ddb8c51d4cabeaec77e6
-RUN apk --no-cache add ca-certificates
+RUN apk --no-cache add ca-certificates jq
 COPY --from=builder /out/gitlab-token-updater /usr/bin/gitlab-token-updater
 ENTRYPOINT ["gitlab-token-updater"]
 CMD ["--help"]
